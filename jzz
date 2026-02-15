@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Surat Cinta ❤️</title>
+
+<style>
+body{
+    margin:0;
+    font-family:'Comic Sans MS', cursive;
+    background:linear-gradient(135deg,#ff9a9e,#fad0c4);
+    height:100vh;
+    overflow:hidden;
+}
+
+/* Amplop */
+.envelope{
+    width:260px;
+    height:180px;
+    background:#ff4d6d;
+    position:absolute;
+    top:50%;
+    left:50%;
+    transform:translate(-50%,-50%);
+    border-radius:12px;
+    cursor:pointer;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    color:white;
+    font-size:18px;
+}
+
+/* Surat */
+.letter{
+    display:none;
+    position:absolute;
+    top:50%;
+    left:50%;
+    transform:translate(-50%,-50%);
+    width:320px;
+    background:white;
+    border-radius:18px;
+    padding:20px;
+    text-align:center;
+    box-shadow:0 10px 30px rgba(0,0,0,0.2);
+}
+
+/* Typewriter */
+#text{
+    min-height:120px;
+    font-size:16px;
+    color:#444;
+}
+
+/* Game */
+.game{
+    margin-top:15px;
+    position:relative;
+    height:200px;
+    background:#fff0f3;
+    border-radius:12px;
+    overflow:hidden;
+}
+
+.falling-heart{
+    position:absolute;
+    top:-40px;
+    font-size:28px;
+    cursor:pointer;
+}
+
+.score{
+    margin-top:10px;
+    color:#ff4d6d;
+    font-size:18px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="envelope" onclick="openLetter()">Klik untuk buka 💌</div>
+
+<div class="letter" id="letter">
+    <h2>Hai Sayang ❤️</h2>
+    <div id="text"></div>
+
+    <div class="game" id="game"></div>
+    <div class="score">Score: <span id="score">0</span></div>
+</div>
+
+<script>
+// buka surat
+function openLetter(){
+    document.querySelector('.envelope').style.display='none';
+    document.getElementById('letter').style.display='block';
+    typeWriter();
+    startGame();
+}
+
+// efek ketik
+const message = 
+`Aku cuma mau bilang...
+Terima kasih sudah hadir di hidup aku 💕
+Setiap hari sama kamu itu selalu spesial 🌸
+Aku sayang kamu lebih dari kata-kata ❤️`;
+
+let i=0;
+function typeWriter(){
+    if(i < message.length){
+        document.getElementById("text").innerHTML += message.charAt(i);
+        i++;
+        setTimeout(typeWriter,40);
+    }
+}
+
+// game tangkap hati
+let score=0;
+const game=document.getElementById("game");
+
+function createFallingHeart(){
+    const heart=document.createElement("div");
+    heart.className="falling-heart";
+    heart.innerHTML="❤️";
+    heart.style.left=Math.random()*280+"px";
+    game.appendChild(heart);
+
+    let top=0;
+    const fall=setInterval(()=>{
+        top+=3;
+        heart.style.top=top+"px";
+
+        if(top>200){
+            heart.remove();
+            clearInterval(fall);
+        }
+    },30);
+
+    heart.onclick=()=>{
+        score++;
+        document.getElementById("score").innerText=score;
+        heart.remove();
+        clearInterval(fall);
+    };
+}
+
+function startGame(){
+    setInterval(createFallingHeart,800);
+}
+</script>
+
+</body>
+</html>
